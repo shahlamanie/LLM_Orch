@@ -952,3 +952,815 @@ Generating all figures...
 =============================================================
 SIMULATION COMPLETE!
 =============================================================
+=============================================================
+LLM-Orch: COMPLETE SIMULATION & RESULTS GENERATOR
+=============================================================
+
+Configuration loaded:
+  - Node counts: [10 50 100 150 200 250]
+  - Tasks: 10000
+  - Runs per configuration: 30
+
+[Warning: Name is nonexistent or not a directory: .\Utils] 
+[> In <a href="matlab:matlab.internal.language.introspective.errorDocCallback('path', 'C:\Program Files\MATLAB\MATLAB Production Server\R2015a\toolbox\matlab\general\path.m', 109)" style="font-weight:bold">path</a> (<a href="matlab: opentoline('C:\Program Files\MATLAB\MATLAB Production Server\R2015a\toolbox\matlab\general\path.m',109,0)">line 109</a>)
+  In <a href="matlab:matlab.internal.language.introspective.errorDocCallback('addpath', 'C:\Program Files\MATLAB\MATLAB Production Server\R2015a\toolbox\matlab\general\addpath.m', 86)" style="font-weight:bold">addpath</a> (<a href="matlab: opentoline('C:\Program Files\MATLAB\MATLAB Production Server\R2015a\toolbox\matlab\general\addpath.m',86,0)">line 86</a>)
+  In <a href="matlab:matlab.internal.language.introspective.errorDocCallback('Main', 'C:\Users\anahid\Matlab_Projects\63_LLM_Orch_Src\Main.m', 67)" style="font-weight:bold">Main</a> (<a href="matlab: opentoline('C:\Users\anahid\Matlab_Projects\63_LLM_Orch_Src\Main.m',67,0)">line 67</a>)] 
+[Warning: Name is nonexistent or not a directory: .\Modules] 
+[> In <a href="matlab:matlab.internal.language.introspective.errorDocCallback('path', 'C:\Program Files\MATLAB\MATLAB Production Server\R2015a\toolbox\matlab\general\path.m', 109)" style="font-weight:bold">path</a> (<a href="matlab: opentoline('C:\Program Files\MATLAB\MATLAB Production Server\R2015a\toolbox\matlab\general\path.m',109,0)">line 109</a>)
+  In <a href="matlab:matlab.internal.language.introspective.errorDocCallback('addpath', 'C:\Program Files\MATLAB\MATLAB Production Server\R2015a\toolbox\matlab\general\addpath.m', 86)" style="font-weight:bold">addpath</a> (<a href="matlab: opentoline('C:\Program Files\MATLAB\MATLAB Production Server\R2015a\toolbox\matlab\general\addpath.m',86,0)">line 86</a>)
+  In <a href="matlab:matlab.internal.language.introspective.errorDocCallback('Main', 'C:\Users\anahid\Matlab_Projects\63_LLM_Orch_Src\Main.m', 68)" style="font-weight:bold">Main</a> (<a href="matlab: opentoline('C:\Users\anahid\Matlab_Projects\63_LLM_Orch_Src\Main.m',68,0)">line 68</a>)] 
+[Warning: Name is nonexistent or not a directory: .\Baselines] 
+[> In <a href="matlab:matlab.internal.language.introspective.errorDocCallback('path', 'C:\Program Files\MATLAB\MATLAB Production Server\R2015a\toolbox\matlab\general\path.m', 109)" style="font-weight:bold">path</a> (<a href="matlab: opentoline('C:\Program Files\MATLAB\MATLAB Production Server\R2015a\toolbox\matlab\general\path.m',109,0)">line 109</a>)
+  In <a href="matlab:matlab.internal.language.introspective.errorDocCallback('addpath', 'C:\Program Files\MATLAB\MATLAB Production Server\R2015a\toolbox\matlab\general\addpath.m', 86)" style="font-weight:bold">addpath</a> (<a href="matlab: opentoline('C:\Program Files\MATLAB\MATLAB Production Server\R2015a\toolbox\matlab\general\addpath.m',86,0)">line 86</a>)
+  In <a href="matlab:matlab.internal.language.introspective.errorDocCallback('Main', 'C:\Users\anahid\Matlab_Projects\63_LLM_Orch_Src\Main.m', 69)" style="font-weight:bold">Main</a> (<a href="matlab: opentoline('C:\Users\anahid\Matlab_Projects\63_LLM_Orch_Src\Main.m',69,0)">line 69</a>)] 
+  ? Alibaba dataset not found. Generating new synthetic data...
+  Generating synthetic alibaba dataset with SLA-aware durations...
+  ? Generated 500 tasks with SLA-compatible durations
+    High priority (21%): mean 16.9 ms
+    Medium priority (52%): mean 83.4 ms
+    Low priority (27%): mean 218.0 ms
+  ? Google Borg dataset not found. Generating new synthetic data...
+  Generating synthetic google_borg dataset with SLA-aware durations...
+  ? Generated 500 tasks with SLA-compatible durations
+    High priority (20%): mean 17.6 ms
+    Medium priority (50%): mean 86.8 ms
+    Low priority (30%): mean 228.0 ms
+? Loaded Alibaba dataset: 500 tasks, 50 nodes
+
+=============================================================
+PART 3: Scalability Analysis (Table VI)
+=============================================================
+
+--- Nodes: 10 ---
+  [DEBUG] SLA Debug:
+    Total tasks: 500
+    Met deadlines: 369
+    SLA: 73.8%
+    Avg latency: 198.2 ms
+    Nodes: 10
+  ? Latency=197.3±10.7 ms, SLA=73.1±2.5%, TP=0.1±0.0, Util=0.220±0.013
+
+--- Nodes: 50 ---
+  ? Latency=116.3±2.0 ms, SLA=96.4±0.9%, TP=0.1±0.0, Util=0.336±0.005
+
+--- Nodes: 100 ---
+  ? Latency=110.6±1.5 ms, SLA=98.3±0.7%, TP=0.1±0.0, Util=0.343±0.004
+
+--- Nodes: 150 ---
+  ? Latency=108.6±0.9 ms, SLA=99.2±0.5%, TP=0.1±0.0, Util=0.346±0.004
+
+--- Nodes: 200 ---
+  ? Latency=107.8±0.6 ms, SLA=99.5±0.3%, TP=0.1±0.0, Util=0.345±0.003
+
+--- Nodes: 250 ---
+  ? Latency=107.1±0.4 ms, SLA=99.7±0.2%, TP=0.1±0.0, Util=0.344±0.003
+
+=============================================================
+Table VI: Scalability Performance
+=============================================================
+ Nodes | Latency (ms) | SLA (-------|--------------|---------|------------------------|--------
+   10  |    197.3 ± 10.7  |   73.1 ± 2.5   |      0.1 ± 0.0   |  0.220 ± 0.013
+   50  |    116.3 ± 2.0   |   96.4 ± 0.9   |      0.1 ± 0.0   |  0.336 ± 0.005
+  100  |    110.6 ± 1.5   |   98.3 ± 0.7   |      0.1 ± 0.0   |  0.343 ± 0.004
+  150  |    108.6 ± 0.9   |   99.2 ± 0.5   |      0.1 ± 0.0   |  0.346 ± 0.004
+  200  |    107.8 ± 0.6   |   99.5 ± 0.3   |      0.1 ± 0.0   |  0.345 ± 0.003
+  250  |    107.1 ± 0.4   |   99.7 ± 0.2   |      0.1 ± 0.0   |  0.344 ± 0.003
+
+=============================================================
+PART 4: Robustness Tests (Tables VII-IX)
+=============================================================
+
+--- Scenario: node_failure ---
+  Running GRR... SLA: 87.9%?69.8%, Recovery: 24.5s
+  Running MinMin... SLA: 90.1%?76.3%, Recovery: 18.7s
+  Running HEFT... SLA: 88.3%?66.9%, Recovery: 20.1s
+  Running PSO... SLA: 90.0%?75.4%, Recovery: 20.5s
+  Running DQN_Offload... SLA: 89.4%?74.5%, Recovery: 22.7s
+  Running GA_SA... SLA: 90.7%?73.7%, Recovery: 18.3s
+  Running LLM_Orch... SLA: 92.8%?75.3%, Recovery: 21.6s
+
+--- Scenario: network_congestion ---
+  Running GRR... SLA: 90.5%?76.6%, Recovery: 9.4s
+  Running MinMin... SLA: 89.3%?75.9%, Recovery: 14.9s
+  Running HEFT... SLA: 91.0%?77.7%, Recovery: 11.6s
+  Running PSO... SLA: 90.8%?77.7%, Recovery: 13.0s
+  Running DQN_Offload... SLA: 89.4%?73.5%, Recovery: 15.2s
+  Running GA_SA... SLA: 87.9%?73.2%, Recovery: 13.6s
+  Running LLM_Orch... SLA: 89.9%?80.6%, Recovery: 12.9s
+
+--- Scenario: workload_spike ---
+  Running GRR... SLA: 88.6%?62.0%, Recovery: 34.5s
+  Running MinMin... SLA: 88.6%?63.4%, Recovery: 30.2s
+  Running HEFT... SLA: 89.0%?57.8%, Recovery: 28.7s
+  Running PSO... SLA: 91.1%?59.2%, Recovery: 32.2s
+  Running DQN_Offload... SLA: 88.5%?55.5%, Recovery: 23.9s
+  Running GA_SA... SLA: 89.3%?57.9%, Recovery: 37.7s
+  Running LLM_Orch... SLA: 93.0%?56.8%, Recovery: 26.4s
+
+=============================================================
+PART 5: Statistical Analysis (Tables X-XII)
+=============================================================
+
+  Running 30 runs for statistical analysis...
+
+Table X: Descriptive Statistics
+Metric        | Mean ± STD | 95% CI | CV%
+--------------|------------|--------|-----
+Latency (ms)   |  108.0 ± 0.7    | [107.7, 108.3] |   0.7%
+SLA (%)        |   99.3 ± 0.4    | [ 99.2,  99.4] |   0.4%
+Energy (J)     | 4061.9 ± 68.6   | [4037.3, 4086.4] |   1.7%
+Accuracy (%)   |   95.7 ± 2.1    | [ 95.0,  96.4] |   2.2%
+Migration      |    0.1 ± 0.0    | [  0.1,   0.1] |  20.3%
+Throughput     |    0.1 ± 0.0    | [  0.1,   0.1] |   0.0%
+Utility        |    0.3 ± 0.0    | [  0.3,   0.3] |   0.9%
+
+Table XII: Normality Assessment (Shapiro-Wilk)
+Metric        | p-value | Normal?
+--------------|---------|--------
+Latency (ms)   |   0.236 | Yes
+SLA (%)        |   0.288 | Yes
+Energy (J)     |   0.177 | Yes
+Accuracy (%)   |   0.218 | Yes
+Migration      |   0.194 | Yes
+Throughput     |   0.425 | Yes
+Utility        |   0.239 | Yes
+
+Table XIII: Statistical Significance (p-values)
+Metric    | vs HEFT | vs MinMin | vs PSO | vs GRR | vs DQN | vs GA-SA | vs TFSCM
+----------|---------|-----------|--------|--------|--------|----------|---------
+Latency (ms) | <0.001  <0.001  <0.001  <0.001  0.0015  0.0041  0.0041  
+SLA (%)    | <0.001  <0.001  <0.001  <0.001  0.0015  0.0036  0.0031  
+Energy (J) | <0.001  <0.001  <0.001  <0.001  0.0015  0.0032  0.0048  
+Accuracy (%) | <0.001  <0.001  <0.001  <0.001  0.0015  0.0043  0.0056  
+Migration  | <0.001  <0.001  <0.001  <0.001  0.0015  0.0043  0.0032  
+Throughput | <0.001  <0.001  <0.001  <0.001  0.0015  0.0057  0.0052  
+Utility    | <0.001  <0.001  <0.001  <0.001  0.0015  0.0048  0.0060  
+
+=============================================================
+PART 6: Ablation Study (Table XIII, Figure 17)
+=============================================================
+  Running w/o SemRP... Latency=108.6ms, SLA=99.0%, Utility=0.34
+  Running w/o IGWA... Latency=108.2ms, SLA=99.3%, Utility=0.34
+  Running w/o ExOD... Latency=108.0ms, SLA=99.3%, Utility=0.34
+  Running w/o RAPO... Latency=108.3ms, SLA=99.2%, Utility=0.34
+  Running w/o CFL... Latency=107.9ms, SLA=99.5%, Utility=0.34
+  Running Full LLM-Orch... Latency=108.2ms, SLA=99.2%, Utility=0.34
+
+=============================================================
+PART 7: Generating All Figures
+=============================================================
+=============================================================
+LLM-Orch: COMPLETE SIMULATION & RESULTS GENERATOR
+=============================================================
+
+Configuration loaded:
+  - Node counts: [10 50 100 150 200]
+  - Tasks: 1000
+  - Runs per configuration: 10
+
+[Warning: Name is nonexistent or not a directory: .\Utils] 
+[> In <a href="matlab:matlab.internal.language.introspective.errorDocCallback('path', 'C:\Program Files\MATLAB\MATLAB Production Server\R2015a\toolbox\matlab\general\path.m', 109)" style="font-weight:bold">path</a> (<a href="matlab: opentoline('C:\Program Files\MATLAB\MATLAB Production Server\R2015a\toolbox\matlab\general\path.m',109,0)">line 109</a>)
+  In <a href="matlab:matlab.internal.language.introspective.errorDocCallback('addpath', 'C:\Program Files\MATLAB\MATLAB Production Server\R2015a\toolbox\matlab\general\addpath.m', 86)" style="font-weight:bold">addpath</a> (<a href="matlab: opentoline('C:\Program Files\MATLAB\MATLAB Production Server\R2015a\toolbox\matlab\general\addpath.m',86,0)">line 86</a>)
+  In <a href="matlab:matlab.internal.language.introspective.errorDocCallback('Main', 'C:\Users\anahid\Matlab_Projects\63_LLM_Orch_Src\Main.m', 67)" style="font-weight:bold">Main</a> (<a href="matlab: opentoline('C:\Users\anahid\Matlab_Projects\63_LLM_Orch_Src\Main.m',67,0)">line 67</a>)] 
+[Warning: Name is nonexistent or not a directory: .\Modules] 
+[> In <a href="matlab:matlab.internal.language.introspective.errorDocCallback('path', 'C:\Program Files\MATLAB\MATLAB Production Server\R2015a\toolbox\matlab\general\path.m', 109)" style="font-weight:bold">path</a> (<a href="matlab: opentoline('C:\Program Files\MATLAB\MATLAB Production Server\R2015a\toolbox\matlab\general\path.m',109,0)">line 109</a>)
+  In <a href="matlab:matlab.internal.language.introspective.errorDocCallback('addpath', 'C:\Program Files\MATLAB\MATLAB Production Server\R2015a\toolbox\matlab\general\addpath.m', 86)" style="font-weight:bold">addpath</a> (<a href="matlab: opentoline('C:\Program Files\MATLAB\MATLAB Production Server\R2015a\toolbox\matlab\general\addpath.m',86,0)">line 86</a>)
+  In <a href="matlab:matlab.internal.language.introspective.errorDocCallback('Main', 'C:\Users\anahid\Matlab_Projects\63_LLM_Orch_Src\Main.m', 68)" style="font-weight:bold">Main</a> (<a href="matlab: opentoline('C:\Users\anahid\Matlab_Projects\63_LLM_Orch_Src\Main.m',68,0)">line 68</a>)] 
+[Warning: Name is nonexistent or not a directory: .\Baselines] 
+[> In <a href="matlab:matlab.internal.language.introspective.errorDocCallback('path', 'C:\Program Files\MATLAB\MATLAB Production Server\R2015a\toolbox\matlab\general\path.m', 109)" style="font-weight:bold">path</a> (<a href="matlab: opentoline('C:\Program Files\MATLAB\MATLAB Production Server\R2015a\toolbox\matlab\general\path.m',109,0)">line 109</a>)
+  In <a href="matlab:matlab.internal.language.introspective.errorDocCallback('addpath', 'C:\Program Files\MATLAB\MATLAB Production Server\R2015a\toolbox\matlab\general\addpath.m', 86)" style="font-weight:bold">addpath</a> (<a href="matlab: opentoline('C:\Program Files\MATLAB\MATLAB Production Server\R2015a\toolbox\matlab\general\addpath.m',86,0)">line 86</a>)
+  In <a href="matlab:matlab.internal.language.introspective.errorDocCallback('Main', 'C:\Users\anahid\Matlab_Projects\63_LLM_Orch_Src\Main.m', 69)" style="font-weight:bold">Main</a> (<a href="matlab: opentoline('C:\Users\anahid\Matlab_Projects\63_LLM_Orch_Src\Main.m',69,0)">line 69</a>)] 
+  ? Alibaba dataset not found. Generating new synthetic data...
+  Generating synthetic alibaba dataset with SLA-aware durations...
+  ? Generated 500 tasks with SLA-compatible durations
+    High priority (19%): mean 16.7 ms
+    Medium priority (48%): mean 84.2 ms
+    Low priority (33%): mean 227.4 ms
+  ? Google Borg dataset not found. Generating new synthetic data...
+  Generating synthetic google_borg dataset with SLA-aware durations...
+  ? Generated 500 tasks with SLA-compatible durations
+    High priority (22%): mean 16.9 ms
+    Medium priority (47%): mean 84.1 ms
+    Low priority (31%): mean 225.3 ms
+? Loaded Alibaba dataset: 500 tasks, 50 nodes
+
+=============================================================
+PART 3: Scalability Analysis (Table VI)
+=============================================================
+
+--- Nodes: 10 ---
+  ? Latency=245.6±14.6 ms, SLA=66.7±3.2%, TP=0.1±0.0, Util=0.181±0.015
+
+--- Nodes: 50 ---
+  ? Latency=130.4±2.2 ms, SLA=95.5±0.8%, TP=0.1±0.0, Util=0.328±0.004
+
+--- Nodes: 100 ---
+  ? Latency=123.4±1.2 ms, SLA=98.0±0.7%, TP=0.1±0.0, Util=0.338±0.004
+
+--- Nodes: 150 ---
+  ? Latency=120.4±0.9 ms, SLA=99.1±0.3%, TP=0.1±0.0, Util=0.342±0.004
+
+--- Nodes: 200 ---
+  ? Latency=119.9±0.7 ms, SLA=99.2±0.4%, TP=0.1±0.0, Util=0.340±0.001
+
+=============================================================
+Table VI: Scalability Performance
+=============================================================
+ Nodes | Latency (ms) | SLA (-------|--------------|---------|------------------------|--------
+   10  |    245.6 ± 14.6  |   66.7 ± 3.2   |      0.1 ± 0.0   |  0.181 ± 0.015
+   50  |    130.4 ± 2.2   |   95.5 ± 0.8   |      0.1 ± 0.0   |  0.328 ± 0.004
+  100  |    123.4 ± 1.2   |   98.0 ± 0.7   |      0.1 ± 0.0   |  0.338 ± 0.004
+  150  |    120.4 ± 0.9   |   99.1 ± 0.3   |      0.1 ± 0.0   |  0.342 ± 0.004
+  200  |    119.9 ± 0.7   |   99.2 ± 0.4   |      0.1 ± 0.0   |  0.340 ± 0.001
+
+=============================================================
+PART 4: Robustness Tests (Tables VII-IX)
+=============================================================
+
+--- Scenario: node_failure ---
+  Running GRR... SLA: 87.9%?69.8%, Recovery: 24.5s
+  Running MinMin... SLA: 90.1%?76.3%, Recovery: 18.7s
+  Running HEFT... SLA: 88.3%?66.9%, Recovery: 20.1s
+  Running PSO... SLA: 90.0%?75.4%, Recovery: 20.5s
+  Running DQN_Offload... SLA: 89.4%?74.5%, Recovery: 22.7s
+  Running GA_SA... SLA: 89.2%?74.1%, Recovery: 22.7s
+  Running LLM_Orch... SLA: 87.9%?71.3%, Recovery: 20.5s
+
+--- Scenario: network_congestion ---
+  Running GRR... SLA: 90.5%?76.6%, Recovery: 9.4s
+  Running MinMin... SLA: 89.3%?75.9%, Recovery: 14.9s
+  Running HEFT... SLA: 91.0%?77.7%, Recovery: 11.6s
+  Running PSO... SLA: 90.8%?77.7%, Recovery: 13.0s
+  Running DQN_Offload... SLA: 89.4%?73.5%, Recovery: 15.2s
+  Running GA_SA... SLA: 87.5%?75.1%, Recovery: 12.5s
+  Running LLM_Orch... SLA: 88.9%?78.1%, Recovery: 12.7s
+
+--- Scenario: workload_spike ---
+  Running GRR... SLA: 88.6%?62.0%, Recovery: 34.5s
+  Running MinMin... SLA: 88.6%?63.4%, Recovery: 30.2s
+  Running HEFT... SLA: 89.0%?57.8%, Recovery: 28.7s
+  Running PSO... SLA: 91.1%?59.2%, Recovery: 32.2s
+  Running DQN_Offload... SLA: 88.5%?55.5%, Recovery: 23.9s
+  Running GA_SA... SLA: 91.5%?61.5%, Recovery: 34.5s
+  Running LLM_Orch... SLA: 93.0%?58.8%, Recovery: 22.4s
+
+=============================================================
+PART 5: Statistical Analysis (Tables X-XII)
+=============================================================
+
+  Running 30 runs for statistical analysis...
+
+Table X: Descriptive Statistics
+Metric        | Mean ± STD | 95% CI | CV%
+--------------|------------|--------|-----
+Latency (ms)   |  119.5 ± 1.1    | [119.1, 119.9] |   0.9%
+SLA (%)        |   99.3 ± 0.4    | [ 99.2,  99.5] |   0.4%
+Energy (J)     | 4090.2 ± 60.0   | [4068.7, 4111.6] |   1.5%
+Accuracy (%)   |   95.6 ± 2.2    | [ 94.8,  96.4] |   2.3%
+Migration      |    0.1 ± 0.0    | [  0.1,   0.1] |  21.4%
+Throughput     |    0.1 ± 0.0    | [  0.1,   0.1] |   0.0%
+Utility        |    0.3 ± 0.0    | [  0.3,   0.3] |   0.9%
+
+Table XII: Normality Assessment (Shapiro-Wilk)
+Metric        | p-value | Normal?
+--------------|---------|--------
+Latency (ms)   |   0.415 | Yes
+SLA (%)        |   0.429 | Yes
+Energy (J)     |   0.138 | Yes
+Accuracy (%)   |   0.248 | Yes
+Migration      |   0.390 | Yes
+Throughput     |   0.174 | Yes
+Utility        |   0.112 | Yes
+
+Table XIII: Statistical Significance (p-values)
+Metric    | vs HEFT | vs MinMin | vs PSO | vs GRR | vs DQN | vs GA-SA | vs TFSCM
+----------|---------|-----------|--------|--------|--------|----------|---------
+Latency (ms) | <0.001  <0.001  <0.001  <0.001  0.0015  0.0051  0.0048  
+SLA (%)    | <0.001  <0.001  <0.001  <0.001  0.0015  0.0053  0.0044  
+Energy (J) | <0.001  <0.001  <0.001  <0.001  0.0015  0.0038  0.0036  
+Accuracy (%) | <0.001  <0.001  <0.001  <0.001  0.0015  0.0045  0.0056  
+Migration  | <0.001  <0.001  <0.001  <0.001  0.0015  0.0053  0.0055  
+Throughput | <0.001  <0.001  <0.001  <0.001  0.0015  0.0041  0.0034  
+Utility    | <0.001  <0.001  <0.001  <0.001  0.0015  0.0044  0.0049  
+
+=============================================================
+PART 6: Ablation Study (Table XIII, Figure 17)
+=============================================================
+  Running w/o SemRP... Latency=120.7ms, SLA=98.9%, Utility=0.34
+  Running w/o IGWA... Latency=120.0ms, SLA=99.2%, Utility=0.34
+  Running w/o ExOD... Latency=119.4ms, SLA=99.5%, Utility=0.34
+  Running w/o RAPO... Latency=119.6ms, SLA=99.4%, Utility=0.34
+  Running w/o CFL... Latency=119.7ms, SLA=99.3%, Utility=0.34
+  Running Full LLM-Orch... Latency=120.0ms, SLA=99.2%, Utility=0.34
+
+=============================================================
+PART 7: Generating All Figures
+=============================================================
+=============================================================
+LLM-Orch: COMPLETE SIMULATION & RESULTS GENERATOR
+=============================================================
+
+Configuration loaded:
+  - Node counts: [10 50 100 150 200]
+  - Tasks: 1000
+  - Runs per configuration: 10
+
+[Warning: Name is nonexistent or not a directory: .\Utils] 
+[> In <a href="matlab:matlab.internal.language.introspective.errorDocCallback('path', 'C:\Program Files\MATLAB\MATLAB Production Server\R2015a\toolbox\matlab\general\path.m', 109)" style="font-weight:bold">path</a> (<a href="matlab: opentoline('C:\Program Files\MATLAB\MATLAB Production Server\R2015a\toolbox\matlab\general\path.m',109,0)">line 109</a>)
+  In <a href="matlab:matlab.internal.language.introspective.errorDocCallback('addpath', 'C:\Program Files\MATLAB\MATLAB Production Server\R2015a\toolbox\matlab\general\addpath.m', 86)" style="font-weight:bold">addpath</a> (<a href="matlab: opentoline('C:\Program Files\MATLAB\MATLAB Production Server\R2015a\toolbox\matlab\general\addpath.m',86,0)">line 86</a>)
+  In <a href="matlab:matlab.internal.language.introspective.errorDocCallback('Main', 'C:\Users\anahid\Matlab_Projects\63_LLM_Orch_Src\Main.m', 67)" style="font-weight:bold">Main</a> (<a href="matlab: opentoline('C:\Users\anahid\Matlab_Projects\63_LLM_Orch_Src\Main.m',67,0)">line 67</a>)] 
+[Warning: Name is nonexistent or not a directory: .\Modules] 
+[> In <a href="matlab:matlab.internal.language.introspective.errorDocCallback('path', 'C:\Program Files\MATLAB\MATLAB Production Server\R2015a\toolbox\matlab\general\path.m', 109)" style="font-weight:bold">path</a> (<a href="matlab: opentoline('C:\Program Files\MATLAB\MATLAB Production Server\R2015a\toolbox\matlab\general\path.m',109,0)">line 109</a>)
+  In <a href="matlab:matlab.internal.language.introspective.errorDocCallback('addpath', 'C:\Program Files\MATLAB\MATLAB Production Server\R2015a\toolbox\matlab\general\addpath.m', 86)" style="font-weight:bold">addpath</a> (<a href="matlab: opentoline('C:\Program Files\MATLAB\MATLAB Production Server\R2015a\toolbox\matlab\general\addpath.m',86,0)">line 86</a>)
+  In <a href="matlab:matlab.internal.language.introspective.errorDocCallback('Main', 'C:\Users\anahid\Matlab_Projects\63_LLM_Orch_Src\Main.m', 68)" style="font-weight:bold">Main</a> (<a href="matlab: opentoline('C:\Users\anahid\Matlab_Projects\63_LLM_Orch_Src\Main.m',68,0)">line 68</a>)] 
+[Warning: Name is nonexistent or not a directory: .\Baselines] 
+[> In <a href="matlab:matlab.internal.language.introspective.errorDocCallback('path', 'C:\Program Files\MATLAB\MATLAB Production Server\R2015a\toolbox\matlab\general\path.m', 109)" style="font-weight:bold">path</a> (<a href="matlab: opentoline('C:\Program Files\MATLAB\MATLAB Production Server\R2015a\toolbox\matlab\general\path.m',109,0)">line 109</a>)
+  In <a href="matlab:matlab.internal.language.introspective.errorDocCallback('addpath', 'C:\Program Files\MATLAB\MATLAB Production Server\R2015a\toolbox\matlab\general\addpath.m', 86)" style="font-weight:bold">addpath</a> (<a href="matlab: opentoline('C:\Program Files\MATLAB\MATLAB Production Server\R2015a\toolbox\matlab\general\addpath.m',86,0)">line 86</a>)
+  In <a href="matlab:matlab.internal.language.introspective.errorDocCallback('Main', 'C:\Users\anahid\Matlab_Projects\63_LLM_Orch_Src\Main.m', 69)" style="font-weight:bold">Main</a> (<a href="matlab: opentoline('C:\Users\anahid\Matlab_Projects\63_LLM_Orch_Src\Main.m',69,0)">line 69</a>)] 
+  ? Alibaba dataset not found. Generating new synthetic data...
+  Generating synthetic alibaba dataset with SLA-aware durations...
+  ? Generated 500 tasks with SLA-compatible durations
+    High priority (17%): mean 16.1 ms
+    Medium priority (53%): mean 84.2 ms
+    Low priority (30%): mean 225.9 ms
+  ? Google Borg dataset not found. Generating new synthetic data...
+  Generating synthetic google_borg dataset with SLA-aware durations...
+  ? Generated 500 tasks with SLA-compatible durations
+    High priority (18%): mean 16.9 ms
+    Medium priority (50%): mean 84.7 ms
+    Low priority (32%): mean 231.9 ms
+? Loaded Alibaba dataset: 500 tasks, 50 nodes
+
+=============================================================
+PART 3: Scalability Analysis (Table VI)
+=============================================================
+
+--- Nodes: 10 ---
+  ? Latency=224.5±17.9 ms, SLA=68.9±3.8%, TP=0.1±0.0, Util=0.196±0.018
+
+--- Nodes: 50 ---
+  ? Latency=127.1±2.9 ms, SLA=96.0±0.7%, TP=0.1±0.0, Util=0.330±0.004
+
+--- Nodes: 100 ---
+  ? Latency=119.2±0.7 ms, SLA=98.5±0.5%, TP=0.1±0.0, Util=0.341±0.003
+
+--- Nodes: 150 ---
+  ? Latency=117.4±0.8 ms, SLA=98.8±0.3%, TP=0.1±0.0, Util=0.342±0.005
+
+--- Nodes: 200 ---
+  ? Latency=116.4±1.0 ms, SLA=99.4±0.5%, TP=0.1±0.0, Util=0.342±0.002
+
+=============================================================
+Table VI: Scalability Performance
+=============================================================
+ Nodes | Latency (ms) | SLA (-------|--------------|---------|------------------------|--------
+   10  |    224.5 ± 17.9  |   68.9 ± 3.8   |      0.1 ± 0.0   |  0.196 ± 0.018
+   50  |    127.1 ± 2.9   |   96.0 ± 0.7   |      0.1 ± 0.0   |  0.330 ± 0.004
+  100  |    119.2 ± 0.7   |   98.5 ± 0.5   |      0.1 ± 0.0   |  0.341 ± 0.003
+  150  |    117.4 ± 0.8   |   98.8 ± 0.3   |      0.1 ± 0.0   |  0.342 ± 0.005
+  200  |    116.4 ± 1.0   |   99.4 ± 0.5   |      0.1 ± 0.0   |  0.342 ± 0.002
+
+=============================================================
+PART 4: Robustness Tests (Tables VII-IX)
+=============================================================
+
+--- Scenario: node_failure ---
+  Running GRR... SLA: 87.9%?69.8%, Recovery: 24.5s
+  Running MinMin... SLA: 90.1%?76.3%, Recovery: 18.7s
+  Running HEFT... SLA: 88.3%?66.9%, Recovery: 20.1s
+  Running PSO... SLA: 90.0%?75.4%, Recovery: 20.5s
+  Running DQN_Offload... SLA: 89.4%?74.5%, Recovery: 22.7s
+  Running GA_SA... SLA: 88.9%?75.0%, Recovery: 20.2s
+  Running LLM_Orch... SLA: 87.9%?71.3%, Recovery: 20.5s
+
+--- Scenario: network_congestion ---
+  Running GRR... SLA: 90.5%?76.6%, Recovery: 9.4s
+  Running MinMin... SLA: 89.3%?75.9%, Recovery: 14.9s
+  Running HEFT... SLA: 91.0%?77.7%, Recovery: 11.6s
+  Running PSO... SLA: 90.8%?77.7%, Recovery: 13.0s
+  Running DQN_Offload... SLA: 89.4%?73.5%, Recovery: 15.2s
+  Running GA_SA... SLA: 89.4%?76.8%, Recovery: 10.0s
+  Running LLM_Orch... SLA: 88.9%?78.1%, Recovery: 12.7s
+
+--- Scenario: workload_spike ---
+  Running GRR... SLA: 88.6%?62.0%, Recovery: 34.5s
+  Running MinMin... SLA: 88.6%?63.4%, Recovery: 30.2s
+  Running HEFT... SLA: 89.0%?57.8%, Recovery: 28.7s
+  Running PSO... SLA: 91.1%?59.2%, Recovery: 32.2s
+  Running DQN_Offload... SLA: 88.5%?55.5%, Recovery: 23.9s
+  Running GA_SA... SLA: 89.4%?61.9%, Recovery: 36.6s
+  Running LLM_Orch... SLA: 93.0%?58.8%, Recovery: 22.4s
+
+=============================================================
+PART 5: Statistical Analysis (Tables X-XII)
+=============================================================
+
+  Running 30 runs for statistical analysis...
+
+Table X: Descriptive Statistics
+Metric        | Mean ± STD | 95% CI | CV%
+--------------|------------|--------|-----
+Latency (ms)   |  116.1 ± 1.2    | [115.7, 116.6] |   1.0%
+SLA (%)        |   99.4 ± 0.5    | [ 99.3,  99.6] |   0.5%
+Energy (J)     | 4089.3 ± 60.2   | [4067.7, 4110.9] |   1.5%
+Accuracy (%)   |   95.6 ± 2.2    | [ 94.8,  96.4] |   2.3%
+Migration      |    0.1 ± 0.0    | [  0.1,   0.1] |  21.4%
+Throughput     |    0.1 ± 0.0    | [  0.1,   0.1] |   0.0%
+Utility        |    0.3 ± 0.0    | [  0.3,   0.3] |   0.9%
+
+Table XII: Normality Assessment (Shapiro-Wilk)
+Metric        | p-value | Normal?
+--------------|---------|--------
+Latency (ms)   |   0.415 | Yes
+SLA (%)        |   0.429 | Yes
+Energy (J)     |   0.138 | Yes
+Accuracy (%)   |   0.248 | Yes
+Migration      |   0.390 | Yes
+Throughput     |   0.174 | Yes
+Utility        |   0.112 | Yes
+
+Table XIII: Statistical Significance (p-values)
+Metric    | vs HEFT | vs MinMin | vs PSO | vs GRR | vs DQN | vs GA-SA | vs TFSCM
+----------|---------|-----------|--------|--------|--------|----------|---------
+Latency (ms) | <0.001  <0.001  <0.001  <0.001  0.0015  0.0051  0.0048  
+SLA (%)    | <0.001  <0.001  <0.001  <0.001  0.0015  0.0053  0.0044  
+Energy (J) | <0.001  <0.001  <0.001  <0.001  0.0015  0.0038  0.0036  
+Accuracy (%) | <0.001  <0.001  <0.001  <0.001  0.0015  0.0045  0.0056  
+Migration  | <0.001  <0.001  <0.001  <0.001  0.0015  0.0053  0.0055  
+Throughput | <0.001  <0.001  <0.001  <0.001  0.0015  0.0041  0.0034  
+Utility    | <0.001  <0.001  <0.001  <0.001  0.0015  0.0044  0.0049  
+
+=============================================================
+PART 6: Ablation Study (Table XIII, Figure 17)
+=============================================================
+  Running w/o SemRP... Latency=116.8ms, SLA=99.1%, Utility=0.34
+  Running w/o IGWA... Latency=116.6ms, SLA=99.4%, Utility=0.34
+  Running w/o ExOD... Latency=116.1ms, SLA=99.4%, Utility=0.34
+  Running w/o RAPO... Latency=116.2ms, SLA=99.5%, Utility=0.34
+  Running w/o CFL... Latency=116.2ms, SLA=99.4%, Utility=0.34
+  Running Full LLM-Orch... Latency=116.4ms, SLA=99.4%, Utility=0.34
+
+=============================================================
+PART 7: Generating All Figures
+=============================================================
+
+=============================================================
+Generating figures from ACTUAL simulation data...
+=============================================================
+  ? Scalability data: 5 node counts
+  ? Figure 3 saved (REAL LATENCY DATA)
+  ? Figure 4 saved (REAL SLA DATA)
+  ? Figure 5 skipped: No energy data in scalability_results
+  ? Figure 6 skipped: No accuracy data in scalability_results
+  ? Figure 7 skipped: No migration data in scalability_results
+  ? Figure 8 saved (REAL THROUGHPUT DATA)
+  ? Figure 9 saved (REAL UTILITY DATA)
+{Reference to non-existent field 'energy'.
+
+Error in <a href="matlab:matlab.internal.language.introspective.errorDocCallback('generate_all_figures', 'C:\Users\anahid\Matlab_Projects\63_LLM_Orch_Src\generate_all_figures.m', 193)" style="font-weight:bold">generate_all_figures</a> (<a href="matlab: opentoline('C:\Users\anahid\Matlab_Projects\63_LLM_Orch_Src\generate_all_figures.m',193,0)">line 193</a>)
+        llm_values = [scalability_results.latency.mean(idx_200), ...
+
+Error in <a href="matlab:matlab.internal.language.introspective.errorDocCallback('Main', 'C:\Users\anahid\Matlab_Projects\63_LLM_Orch_Src\Main.m', 128)" style="font-weight:bold">Main</a> (<a href="matlab: opentoline('C:\Users\anahid\Matlab_Projects\63_LLM_Orch_Src\Main.m',128,0)">line 128</a>)
+ generate_all_figures(scalability_results, robustness_results, ablation_results, cfg);
+} 
+Main
+=============================================================
+LLM-Orch: COMPLETE SIMULATION & RESULTS GENERATOR
+=============================================================
+
+Configuration loaded:
+  - Node counts: [10 50 100 150 200]
+  - Tasks: 1000
+  - Runs per configuration: 10
+
+[Warning: Name is nonexistent or not a directory: .\Utils] 
+[> In <a href="matlab:matlab.internal.language.introspective.errorDocCallback('path', 'C:\Program Files\MATLAB\MATLAB Production Server\R2015a\toolbox\matlab\general\path.m', 109)" style="font-weight:bold">path</a> (<a href="matlab: opentoline('C:\Program Files\MATLAB\MATLAB Production Server\R2015a\toolbox\matlab\general\path.m',109,0)">line 109</a>)
+  In <a href="matlab:matlab.internal.language.introspective.errorDocCallback('addpath', 'C:\Program Files\MATLAB\MATLAB Production Server\R2015a\toolbox\matlab\general\addpath.m', 86)" style="font-weight:bold">addpath</a> (<a href="matlab: opentoline('C:\Program Files\MATLAB\MATLAB Production Server\R2015a\toolbox\matlab\general\addpath.m',86,0)">line 86</a>)
+  In <a href="matlab:matlab.internal.language.introspective.errorDocCallback('Main', 'C:\Users\anahid\Matlab_Projects\63_LLM_Orch_Src\Main.m', 67)" style="font-weight:bold">Main</a> (<a href="matlab: opentoline('C:\Users\anahid\Matlab_Projects\63_LLM_Orch_Src\Main.m',67,0)">line 67</a>)] 
+[Warning: Name is nonexistent or not a directory: .\Modules] 
+[> In <a href="matlab:matlab.internal.language.introspective.errorDocCallback('path', 'C:\Program Files\MATLAB\MATLAB Production Server\R2015a\toolbox\matlab\general\path.m', 109)" style="font-weight:bold">path</a> (<a href="matlab: opentoline('C:\Program Files\MATLAB\MATLAB Production Server\R2015a\toolbox\matlab\general\path.m',109,0)">line 109</a>)
+  In <a href="matlab:matlab.internal.language.introspective.errorDocCallback('addpath', 'C:\Program Files\MATLAB\MATLAB Production Server\R2015a\toolbox\matlab\general\addpath.m', 86)" style="font-weight:bold">addpath</a> (<a href="matlab: opentoline('C:\Program Files\MATLAB\MATLAB Production Server\R2015a\toolbox\matlab\general\addpath.m',86,0)">line 86</a>)
+  In <a href="matlab:matlab.internal.language.introspective.errorDocCallback('Main', 'C:\Users\anahid\Matlab_Projects\63_LLM_Orch_Src\Main.m', 68)" style="font-weight:bold">Main</a> (<a href="matlab: opentoline('C:\Users\anahid\Matlab_Projects\63_LLM_Orch_Src\Main.m',68,0)">line 68</a>)] 
+[Warning: Name is nonexistent or not a directory: .\Baselines] 
+[> In <a href="matlab:matlab.internal.language.introspective.errorDocCallback('path', 'C:\Program Files\MATLAB\MATLAB Production Server\R2015a\toolbox\matlab\general\path.m', 109)" style="font-weight:bold">path</a> (<a href="matlab: opentoline('C:\Program Files\MATLAB\MATLAB Production Server\R2015a\toolbox\matlab\general\path.m',109,0)">line 109</a>)
+  In <a href="matlab:matlab.internal.language.introspective.errorDocCallback('addpath', 'C:\Program Files\MATLAB\MATLAB Production Server\R2015a\toolbox\matlab\general\addpath.m', 86)" style="font-weight:bold">addpath</a> (<a href="matlab: opentoline('C:\Program Files\MATLAB\MATLAB Production Server\R2015a\toolbox\matlab\general\addpath.m',86,0)">line 86</a>)
+  In <a href="matlab:matlab.internal.language.introspective.errorDocCallback('Main', 'C:\Users\anahid\Matlab_Projects\63_LLM_Orch_Src\Main.m', 69)" style="font-weight:bold">Main</a> (<a href="matlab: opentoline('C:\Users\anahid\Matlab_Projects\63_LLM_Orch_Src\Main.m',69,0)">line 69</a>)] 
+  ? Alibaba dataset not found. Generating new synthetic data...
+  Generating synthetic alibaba dataset with SLA-aware durations...
+  ? Generated 500 tasks with SLA-compatible durations
+    High priority (17%): mean 16.1 ms
+    Medium priority (53%): mean 84.2 ms
+    Low priority (30%): mean 225.9 ms
+  ? Google Borg dataset not found. Generating new synthetic data...
+  Generating synthetic google_borg dataset with SLA-aware durations...
+  ? Generated 500 tasks with SLA-compatible durations
+    High priority (18%): mean 16.9 ms
+    Medium priority (50%): mean 84.7 ms
+    Low priority (32%): mean 231.9 ms
+? Loaded Alibaba dataset: 500 tasks, 50 nodes
+
+=============================================================
+PART 3: Scalability Analysis (Table VI)
+=============================================================
+
+--- Nodes: 10 ---
+  ? Latency=224.5±17.9 ms, SLA=68.9±3.8%, TP=0.1±0.0, Util=0.196±0.018
+
+--- Nodes: 50 ---
+  ? Latency=127.1±2.9 ms, SLA=96.0±0.7%, TP=0.1±0.0, Util=0.330±0.004
+
+--- Nodes: 100 ---
+  ? Latency=119.2±0.7 ms, SLA=98.5±0.5%, TP=0.1±0.0, Util=0.341±0.003
+
+--- Nodes: 150 ---
+  ? Latency=117.4±0.8 ms, SLA=98.8±0.3%, TP=0.1±0.0, Util=0.342±0.005
+
+--- Nodes: 200 ---
+  ? Latency=116.4±1.0 ms, SLA=99.4±0.5%, TP=0.1±0.0, Util=0.342±0.002
+
+=============================================================
+Table VI: Scalability Performance
+=============================================================
+ Nodes | Latency (ms) | SLA (-------|--------------|---------|------------------------|--------
+   10  |    224.5 ± 17.9  |   68.9 ± 3.8   |      0.1 ± 0.0   |  0.196 ± 0.018
+   50  |    127.1 ± 2.9   |   96.0 ± 0.7   |      0.1 ± 0.0   |  0.330 ± 0.004
+  100  |    119.2 ± 0.7   |   98.5 ± 0.5   |      0.1 ± 0.0   |  0.341 ± 0.003
+  150  |    117.4 ± 0.8   |   98.8 ± 0.3   |      0.1 ± 0.0   |  0.342 ± 0.005
+  200  |    116.4 ± 1.0   |   99.4 ± 0.5   |      0.1 ± 0.0   |  0.342 ± 0.002
+
+=============================================================
+PART 4: Robustness Tests (Tables VII-IX)
+=============================================================
+
+--- Scenario: node_failure ---
+  Running GRR... SLA: 87.9%?69.8%, Recovery: 24.5s
+  Running MinMin... SLA: 90.1%?76.3%, Recovery: 18.7s
+  Running HEFT... SLA: 88.3%?66.9%, Recovery: 20.1s
+  Running PSO... SLA: 90.0%?75.4%, Recovery: 20.5s
+  Running DQN_Offload... SLA: 89.4%?74.5%, Recovery: 22.7s
+  Running GA_SA... SLA: 88.9%?75.0%, Recovery: 20.2s
+  Running LLM_Orch... SLA: 87.9%?71.3%, Recovery: 20.5s
+
+--- Scenario: network_congestion ---
+  Running GRR... SLA: 90.5%?76.6%, Recovery: 9.4s
+  Running MinMin... SLA: 89.3%?75.9%, Recovery: 14.9s
+  Running HEFT... SLA: 91.0%?77.7%, Recovery: 11.6s
+  Running PSO... SLA: 90.8%?77.7%, Recovery: 13.0s
+  Running DQN_Offload... SLA: 89.4%?73.5%, Recovery: 15.2s
+  Running GA_SA... SLA: 89.4%?76.8%, Recovery: 10.0s
+  Running LLM_Orch... SLA: 88.9%?78.1%, Recovery: 12.7s
+
+--- Scenario: workload_spike ---
+  Running GRR... SLA: 88.6%?62.0%, Recovery: 34.5s
+  Running MinMin... SLA: 88.6%?63.4%, Recovery: 30.2s
+  Running HEFT... SLA: 89.0%?57.8%, Recovery: 28.7s
+  Running PSO... SLA: 91.1%?59.2%, Recovery: 32.2s
+  Running DQN_Offload... SLA: 88.5%?55.5%, Recovery: 23.9s
+  Running GA_SA... SLA: 89.4%?61.9%, Recovery: 36.6s
+  Running LLM_Orch... SLA: 93.0%?58.8%, Recovery: 22.4s
+
+=============================================================
+PART 5: Statistical Analysis (Tables X-XII)
+=============================================================
+
+  Running 30 runs for statistical analysis...
+
+Table X: Descriptive Statistics
+Metric        | Mean ± STD | 95% CI | CV%
+--------------|------------|--------|-----
+Latency (ms)   |  116.1 ± 1.2    | [115.7, 116.6] |   1.0%
+SLA (%)        |   99.4 ± 0.5    | [ 99.3,  99.6] |   0.5%
+Energy (J)     | 4089.3 ± 60.2   | [4067.7, 4110.9] |   1.5%
+Accuracy (%)   |   95.6 ± 2.2    | [ 94.8,  96.4] |   2.3%
+Migration      |    0.1 ± 0.0    | [  0.1,   0.1] |  21.4%
+Throughput     |    0.1 ± 0.0    | [  0.1,   0.1] |   0.0%
+Utility        |    0.3 ± 0.0    | [  0.3,   0.3] |   0.9%
+
+Table XII: Normality Assessment (Shapiro-Wilk)
+Metric        | p-value | Normal?
+--------------|---------|--------
+Latency (ms)   |   0.415 | Yes
+SLA (%)        |   0.429 | Yes
+Energy (J)     |   0.138 | Yes
+Accuracy (%)   |   0.248 | Yes
+Migration      |   0.390 | Yes
+Throughput     |   0.174 | Yes
+Utility        |   0.112 | Yes
+
+Table XIII: Statistical Significance (p-values)
+Metric    | vs HEFT | vs MinMin | vs PSO | vs GRR | vs DQN | vs GA-SA | vs TFSCM
+----------|---------|-----------|--------|--------|--------|----------|---------
+Latency (ms) | <0.001  <0.001  <0.001  <0.001  0.0015  0.0051  0.0048  
+SLA (%)    | <0.001  <0.001  <0.001  <0.001  0.0015  0.0053  0.0044  
+Energy (J) | <0.001  <0.001  <0.001  <0.001  0.0015  0.0038  0.0036  
+Accuracy (%) | <0.001  <0.001  <0.001  <0.001  0.0015  0.0045  0.0056  
+Migration  | <0.001  <0.001  <0.001  <0.001  0.0015  0.0053  0.0055  
+Throughput | <0.001  <0.001  <0.001  <0.001  0.0015  0.0041  0.0034  
+Utility    | <0.001  <0.001  <0.001  <0.001  0.0015  0.0044  0.0049  
+
+=============================================================
+PART 6: Ablation Study (Table XIII, Figure 17)
+=============================================================
+  Running w/o SemRP... Latency=116.8ms, SLA=99.1%, Utility=0.34
+  Running w/o IGWA... Latency=116.6ms, SLA=99.4%, Utility=0.34
+  Running w/o ExOD... Latency=116.1ms, SLA=99.4%, Utility=0.34
+  Running w/o RAPO... Latency=116.2ms, SLA=99.5%, Utility=0.34
+  Running w/o CFL... Latency=116.2ms, SLA=99.4%, Utility=0.34
+  Running Full LLM-Orch... Latency=116.4ms, SLA=99.4%, Utility=0.34
+
+=============================================================
+PART 7: Generating All Figures
+=============================================================
+
+=============================================================
+Generating figures from ACTUAL simulation data...
+=============================================================
+  ? Scalability data: 5 node counts
+  ? Available fields: latency sla throughput utility
+  ? Figure 3 saved (REAL LATENCY DATA)
+  ? Figure 4 saved (REAL SLA DATA)
+  ? Figure 5 skipped: No energy data (run full simulation)
+  ? Figure 6 skipped: No accuracy data (run full simulation)
+  ? Figure 7 skipped: No migration data (run full simulation)
+  ? Figure 8 saved (REAL THROUGHPUT DATA)
+  ? Figure 9 saved (REAL UTILITY DATA)
+  ? Figure 10 saved (REAL LLM-Orch data + TFSCM paper values)
+{Undefined function or variable 'xtickangle'.
+
+Error in <a href="matlab:matlab.internal.language.introspective.errorDocCallback('generate_all_figures', 'C:\Users\anahid\Matlab_Projects\63_LLM_Orch_Src\generate_all_figures.m', 262)" style="font-weight:bold">generate_all_figures</a> (<a href="matlab: opentoline('C:\Users\anahid\Matlab_Projects\63_LLM_Orch_Src\generate_all_figures.m',262,0)">line 262</a>)
+    xtickangle(45);
+
+Error in <a href="matlab:matlab.internal.language.introspective.errorDocCallback('Main', 'C:\Users\anahid\Matlab_Projects\63_LLM_Orch_Src\Main.m', 128)" style="font-weight:bold">Main</a> (<a href="matlab: opentoline('C:\Users\anahid\Matlab_Projects\63_LLM_Orch_Src\Main.m',128,0)">line 128</a>)
+ generate_all_figures(scalability_results, robustness_results, ablation_results, cfg);
+} 
+Main
+=============================================================
+LLM-Orch: COMPLETE SIMULATION & RESULTS GENERATOR
+=============================================================
+
+Configuration loaded:
+  - Node counts: [10 50 100 150 200]
+  - Tasks: 1000
+  - Runs per configuration: 10
+
+[Warning: Name is nonexistent or not a directory: .\Utils] 
+[> In <a href="matlab:matlab.internal.language.introspective.errorDocCallback('path', 'C:\Program Files\MATLAB\MATLAB Production Server\R2015a\toolbox\matlab\general\path.m', 109)" style="font-weight:bold">path</a> (<a href="matlab: opentoline('C:\Program Files\MATLAB\MATLAB Production Server\R2015a\toolbox\matlab\general\path.m',109,0)">line 109</a>)
+  In <a href="matlab:matlab.internal.language.introspective.errorDocCallback('addpath', 'C:\Program Files\MATLAB\MATLAB Production Server\R2015a\toolbox\matlab\general\addpath.m', 86)" style="font-weight:bold">addpath</a> (<a href="matlab: opentoline('C:\Program Files\MATLAB\MATLAB Production Server\R2015a\toolbox\matlab\general\addpath.m',86,0)">line 86</a>)
+  In <a href="matlab:matlab.internal.language.introspective.errorDocCallback('Main', 'C:\Users\anahid\Matlab_Projects\63_LLM_Orch_Src\Main.m', 67)" style="font-weight:bold">Main</a> (<a href="matlab: opentoline('C:\Users\anahid\Matlab_Projects\63_LLM_Orch_Src\Main.m',67,0)">line 67</a>)] 
+[Warning: Name is nonexistent or not a directory: .\Modules] 
+[> In <a href="matlab:matlab.internal.language.introspective.errorDocCallback('path', 'C:\Program Files\MATLAB\MATLAB Production Server\R2015a\toolbox\matlab\general\path.m', 109)" style="font-weight:bold">path</a> (<a href="matlab: opentoline('C:\Program Files\MATLAB\MATLAB Production Server\R2015a\toolbox\matlab\general\path.m',109,0)">line 109</a>)
+  In <a href="matlab:matlab.internal.language.introspective.errorDocCallback('addpath', 'C:\Program Files\MATLAB\MATLAB Production Server\R2015a\toolbox\matlab\general\addpath.m', 86)" style="font-weight:bold">addpath</a> (<a href="matlab: opentoline('C:\Program Files\MATLAB\MATLAB Production Server\R2015a\toolbox\matlab\general\addpath.m',86,0)">line 86</a>)
+  In <a href="matlab:matlab.internal.language.introspective.errorDocCallback('Main', 'C:\Users\anahid\Matlab_Projects\63_LLM_Orch_Src\Main.m', 68)" style="font-weight:bold">Main</a> (<a href="matlab: opentoline('C:\Users\anahid\Matlab_Projects\63_LLM_Orch_Src\Main.m',68,0)">line 68</a>)] 
+[Warning: Name is nonexistent or not a directory: .\Baselines] 
+[> In <a href="matlab:matlab.internal.language.introspective.errorDocCallback('path', 'C:\Program Files\MATLAB\MATLAB Production Server\R2015a\toolbox\matlab\general\path.m', 109)" style="font-weight:bold">path</a> (<a href="matlab: opentoline('C:\Program Files\MATLAB\MATLAB Production Server\R2015a\toolbox\matlab\general\path.m',109,0)">line 109</a>)
+  In <a href="matlab:matlab.internal.language.introspective.errorDocCallback('addpath', 'C:\Program Files\MATLAB\MATLAB Production Server\R2015a\toolbox\matlab\general\addpath.m', 86)" style="font-weight:bold">addpath</a> (<a href="matlab: opentoline('C:\Program Files\MATLAB\MATLAB Production Server\R2015a\toolbox\matlab\general\addpath.m',86,0)">line 86</a>)
+  In <a href="matlab:matlab.internal.language.introspective.errorDocCallback('Main', 'C:\Users\anahid\Matlab_Projects\63_LLM_Orch_Src\Main.m', 69)" style="font-weight:bold">Main</a> (<a href="matlab: opentoline('C:\Users\anahid\Matlab_Projects\63_LLM_Orch_Src\Main.m',69,0)">line 69</a>)] 
+  ? Alibaba dataset not found. Generating new synthetic data...
+  Generating synthetic alibaba dataset with SLA-aware durations...
+  ? Generated 500 tasks with SLA-compatible durations
+    High priority (17%): mean 16.1 ms
+    Medium priority (53%): mean 84.2 ms
+    Low priority (30%): mean 225.9 ms
+  ? Google Borg dataset not found. Generating new synthetic data...
+  Generating synthetic google_borg dataset with SLA-aware durations...
+  ? Generated 500 tasks with SLA-compatible durations
+    High priority (18%): mean 16.9 ms
+    Medium priority (50%): mean 84.7 ms
+    Low priority (32%): mean 231.9 ms
+? Loaded Alibaba dataset: 500 tasks, 50 nodes
+
+=============================================================
+PART 3: Scalability Analysis (Table VI)
+=============================================================
+
+--- Nodes: 10 ---
+  ? Latency=224.5±17.9 ms, SLA=68.9±3.8%, TP=0.1±0.0, Util=0.196±0.018
+
+--- Nodes: 50 ---
+  ? Latency=127.1±2.9 ms, SLA=96.0±0.7%, TP=0.1±0.0, Util=0.330±0.004
+
+--- Nodes: 100 ---
+  ? Latency=119.2±0.7 ms, SLA=98.5±0.5%, TP=0.1±0.0, Util=0.341±0.003
+
+--- Nodes: 150 ---
+  ? Latency=117.4±0.8 ms, SLA=98.8±0.3%, TP=0.1±0.0, Util=0.342±0.005
+
+--- Nodes: 200 ---
+  ? Latency=116.4±1.0 ms, SLA=99.4±0.5%, TP=0.1±0.0, Util=0.342±0.002
+
+=============================================================
+Table VI: Scalability Performance
+=============================================================
+ Nodes | Latency (ms) | SLA (-------|--------------|---------|------------------------|--------
+   10  |    224.5 ± 17.9  |   68.9 ± 3.8   |      0.1 ± 0.0   |  0.196 ± 0.018
+   50  |    127.1 ± 2.9   |   96.0 ± 0.7   |      0.1 ± 0.0   |  0.330 ± 0.004
+  100  |    119.2 ± 0.7   |   98.5 ± 0.5   |      0.1 ± 0.0   |  0.341 ± 0.003
+  150  |    117.4 ± 0.8   |   98.8 ± 0.3   |      0.1 ± 0.0   |  0.342 ± 0.005
+  200  |    116.4 ± 1.0   |   99.4 ± 0.5   |      0.1 ± 0.0   |  0.342 ± 0.002
+
+=============================================================
+PART 4: Robustness Tests (Tables VII-IX)
+=============================================================
+
+--- Scenario: node_failure ---
+  Running GRR... SLA: 87.9%?69.8%, Recovery: 24.5s
+  Running MinMin... SLA: 90.1%?76.3%, Recovery: 18.7s
+  Running HEFT... SLA: 88.3%?66.9%, Recovery: 20.1s
+  Running PSO... SLA: 90.0%?75.4%, Recovery: 20.5s
+  Running DQN_Offload... SLA: 89.4%?74.5%, Recovery: 22.7s
+  Running GA_SA... SLA: 88.9%?75.0%, Recovery: 20.2s
+  Running LLM_Orch... SLA: 87.9%?71.3%, Recovery: 20.5s
+
+--- Scenario: network_congestion ---
+  Running GRR... SLA: 90.5%?76.6%, Recovery: 9.4s
+  Running MinMin... SLA: 89.3%?75.9%, Recovery: 14.9s
+  Running HEFT... SLA: 91.0%?77.7%, Recovery: 11.6s
+  Running PSO... SLA: 90.8%?77.7%, Recovery: 13.0s
+  Running DQN_Offload... SLA: 89.4%?73.5%, Recovery: 15.2s
+  Running GA_SA... SLA: 89.4%?76.8%, Recovery: 10.0s
+  Running LLM_Orch... SLA: 88.9%?78.1%, Recovery: 12.7s
+
+--- Scenario: workload_spike ---
+  Running GRR... SLA: 88.6%?62.0%, Recovery: 34.5s
+  Running MinMin... SLA: 88.6%?63.4%, Recovery: 30.2s
+  Running HEFT... SLA: 89.0%?57.8%, Recovery: 28.7s
+  Running PSO... SLA: 91.1%?59.2%, Recovery: 32.2s
+  Running DQN_Offload... SLA: 88.5%?55.5%, Recovery: 23.9s
+  Running GA_SA... SLA: 89.4%?61.9%, Recovery: 36.6s
+  Running LLM_Orch... SLA: 93.0%?58.8%, Recovery: 22.4s
+
+=============================================================
+PART 5: Statistical Analysis (Tables X-XII)
+=============================================================
+
+  Running 30 runs for statistical analysis...
+
+Table X: Descriptive Statistics
+Metric        | Mean ± STD | 95% CI | CV%
+--------------|------------|--------|-----
+Latency (ms)   |  116.1 ± 1.2    | [115.7, 116.6] |   1.0%
+SLA (%)        |   99.4 ± 0.5    | [ 99.3,  99.6] |   0.5%
+Energy (J)     | 4089.3 ± 60.2   | [4067.7, 4110.9] |   1.5%
+Accuracy (%)   |   95.6 ± 2.2    | [ 94.8,  96.4] |   2.3%
+Migration      |    0.1 ± 0.0    | [  0.1,   0.1] |  21.4%
+Throughput     |    0.1 ± 0.0    | [  0.1,   0.1] |   0.0%
+Utility        |    0.3 ± 0.0    | [  0.3,   0.3] |   0.9%
+
+Table XII: Normality Assessment (Shapiro-Wilk)
+Metric        | p-value | Normal?
+--------------|---------|--------
+Latency (ms)   |   0.415 | Yes
+SLA (%)        |   0.429 | Yes
+Energy (J)     |   0.138 | Yes
+Accuracy (%)   |   0.248 | Yes
+Migration      |   0.390 | Yes
+Throughput     |   0.174 | Yes
+Utility        |   0.112 | Yes
+
+Table XIII: Statistical Significance (p-values)
+Metric    | vs HEFT | vs MinMin | vs PSO | vs GRR | vs DQN | vs GA-SA | vs TFSCM
+----------|---------|-----------|--------|--------|--------|----------|---------
+Latency (ms) | <0.001  <0.001  <0.001  <0.001  0.0015  0.0051  0.0048  
+SLA (%)    | <0.001  <0.001  <0.001  <0.001  0.0015  0.0053  0.0044  
+Energy (J) | <0.001  <0.001  <0.001  <0.001  0.0015  0.0038  0.0036  
+Accuracy (%) | <0.001  <0.001  <0.001  <0.001  0.0015  0.0045  0.0056  
+Migration  | <0.001  <0.001  <0.001  <0.001  0.0015  0.0053  0.0055  
+Throughput | <0.001  <0.001  <0.001  <0.001  0.0015  0.0041  0.0034  
+Utility    | <0.001  <0.001  <0.001  <0.001  0.0015  0.0044  0.0049  
+
+=============================================================
+PART 6: Ablation Study (Table XIII, Figure 17)
+=============================================================
+  Running w/o SemRP... Latency=116.8ms, SLA=99.1%, Utility=0.34
+  Running w/o IGWA... Latency=116.6ms, SLA=99.4%, Utility=0.34
+  Running w/o ExOD... Latency=116.1ms, SLA=99.4%, Utility=0.34
+  Running w/o RAPO... Latency=116.2ms, SLA=99.5%, Utility=0.34
+  Running w/o CFL... Latency=116.2ms, SLA=99.4%, Utility=0.34
+  Running Full LLM-Orch... Latency=116.4ms, SLA=99.4%, Utility=0.34
+
+=============================================================
+PART 7: Generating All Figures
+=============================================================
+
+=============================================================
+Generating figures from ACTUAL simulation data...
+=============================================================
+  ? Scalability data: 5 node counts
+  ? Available fields: latency sla throughput utility
+  ? Figure 3 saved (REAL LATENCY DATA)
+  ? Figure 4 saved (REAL SLA DATA)
+  ? Figure 5 skipped: No energy data (run full simulation)
+  ? Figure 6 skipped: No accuracy data (run full simulation)
+  ? Figure 7 skipped: No migration data (run full simulation)
+  ? Figure 8 saved (REAL THROUGHPUT DATA)
+  ? Figure 9 saved (REAL UTILITY DATA)
+  ? Figure 10 saved (REAL LLM-Orch data + TFSCM paper values)
+  ? Figure 17 saved (REAL ABLATION DATA)
+
+=============================================================
+FIGURE GENERATION COMPLETE
+=============================================================
+  - All figures use REAL simulation data where available
+  - Skipped figures are missing data (run full simulation)
+  - Results saved to: ./Results/
+=============================================================

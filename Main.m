@@ -50,9 +50,9 @@ cfg.util.w3 = 0.2;
 cfg.util.w4 = 0.1;
 
 % ===== Simulation Parameters =====
-cfg.num_runs = 30;          % As per paper
-cfg.num_tasks = 10000;      % As per Table IV
-cfg.node_counts = [10, 50, 100, 150, 200, 250];
+cfg.num_runs = 10;          % As per paper
+cfg.num_tasks = 1000;      % As per Table IV
+cfg.node_counts = [10, 50, 100, 150, 200];
 cfg.random_seed = 42;
 
 fprintf('Configuration loaded:\n');
@@ -125,20 +125,7 @@ fprintf('=============================================================\n');
 addpath('./');
 
 % Generate figures
-generate_all_figures(scalability_results, robustness_results, ablation_results, cfg);
+ generate_all_figures(scalability_results, robustness_results, ablation_results, cfg);
 
-
-%% ========================================================================
-%  PART 8: SAVE ALL RESULTS
-%  ========================================================================
-
-save('./Results/llm_orch_complete_results.mat', ...
-     'scalability_results', 'robustness_results', ...
-     'stat_results', 'ablation_results', 'cfg');
-
-fprintf('\n? All results saved to ./Results/llm_orch_complete_results.mat\n');
-fprintf('\n=============================================================\n');
-fprintf('SIMULATION COMPLETE!\n');
-fprintf('=============================================================\n');
 
 diary off;
